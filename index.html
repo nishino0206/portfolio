@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #eef3f9;
+            color: #333;
+        }
+
+        /*==============================
+        Header
+        ==============================*/
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #1d3557;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            color: white;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #8ec5ff;
+        }
+
+        /*==============================
+        Hero
+        ==============================*/
+        .hero {
+            height: 100vh;
+            background: linear-gradient(130deg, #1d3557, #457b9d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .hero button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background: #4ea8ff;
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .hero button:hover {
+            transform: scale(1.08);
+        }
+
+        /*==============================
+        Section
+        ==============================*/
+        section {
+            padding: 100px 8%;
+        }
+
+        h2 {
+            font-size: 38px;
+            margin-bottom: 50px;
+            color: #1d3557;
+            position: relative;
+        }
+
+        h2:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 4px;
+            background: #4ea8ff;
+        }
+
+        /*==============================
+        Profile
+        ==============================*/
+        .profile {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile img {
+            width: 220px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .2);
+        }
+
+        .profileText {
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /*==============================
+        Skill
+        ==============================*/
+        .skill {
+            margin-bottom: 25px;
+        }
+
+        .skillTitle {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .bar {
+            height: 20px;
+            background: #d7dce3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .value {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #6bc6ff);
+            width: 0%;
+            transition: 2s;
+        }
+
+        /*==============================
+        Works
+        ==============================*/
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .cardBody {
+            padding: 25px;
+        }
+
+        .cardBody h3 {
+            margin-bottom: 15px;
+            color: #1d3557;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px;
+        }
+
+        /*==============================
+        Modal
+        ==============================*/
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modalContent {
+            width: 80%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            max-height: 90vh;
+            overflow: auto;
+            animation: show .4s;
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /*==============================
+        Footer
+        ==============================*/
+        footer {
+            background: #1d3557;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /*==============================
+        Fade
+        ==============================*/
+        .fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*==============================
+        Responsive
+        ==============================*/
+        @media(max-width:900px) {
+            .profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            header {
+                padding: 20px;
+            }
+            nav {
+                display: none;
+            }
+        }
+
+        /*======================================
+        Excel詳細
+        ======================================*/
+        .workDetail {
+            line-height: 2;
+        }
+
+        .subTitle {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .detailImage {
+            width: 100%;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+        }
+
+        .detailImage:hover {
+            transform: scale(1.02);
+        }
+
+        .infoBox {
+            background: #f7f9fc;
+            border-left: 6px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .mainButton {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .mainButton:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        /*========================
+        HTML Preview
+        ========================*/
+        .toolArea {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .leftArea textarea {
+            width: 100%;
+            height: 350px;
+            padding: 15px;
+            font-size: 15px;
+            font-family: Consolas;
+            resize: none;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .rightArea {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #previewArea {
+            flex: 1;
+            min-height: 350px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .toolButtons {
+            margin: 15px 0;
+        }
+
+        .toolButtons button {
+            padding: 10px 25px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .toolButtons button:hover {
+            background: #1d4ed8;
+        }
+
+        /*================================
+        Diff Tool
+        ================================*/
+        .diffArea {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .diffBox {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .diffBox textarea {
+            width: 100%;
+            height: 250px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        .subButton {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .subButton:hover {
+            background: #475569;
+        }
+
+        #diffResult {
+            background: #111827;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            font-family: Consolas, monospace;
+            line-height: 2;
+            min-height: 150px;
+        }
+
+        .diffAdd {
+            background: #166534;
+            color: #bbf7d0;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .diffDelete {
+            background: #991b1b;
+            color: #fecaca;
+            padding: 3px 8px;
+            border-radius: 5px;
+            text-decoration: line-through;
+        }
+
+        @media(max-width:900px) {
+            .diffArea {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Portfolio</div>
+        <nav>
+            <ul>
+                <li><a href="#profile">プロフィール</a></li>
+                <li><a href="#skill">スキル</a></li>
+                <li><a href="#works">実績</a></li>
+                <li><a href="#belief">信念</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>業務改善 × VBA × HTML × JavaScript</h1>
+        <p>現場で使われるツールを企画・開発・社内展開</p>
+        <button onclick="document.getElementById('works').scrollIntoView()">作品を見る</button>
+    </section>
+
+    <!-- ==============================
+    プロフィール
+    ============================== -->
+    <section id="profile" class="fade">
+        <h2>プロフィール</h2>
+        <div class="profile">
+            <!-- 後で自分の写真に変更 -->
+            <img src="images/profile.jpg" alt="プロフィール">
+            <div class="profileText">
+                <h5>にしの　りお</h5>
+                <h3>西野 梨生</h3>
+                <br>
+                <h3>＜自己紹介＞</h3>
+                <h4>■出身：北海道札幌市　■年齢：26歳　■卒業：北海道武蔵女子短期大学経済学科</h4>
+                <h4>■血液型：A型　■趣味：バドミントンとビール</h4>
+                <br>
+                <h3>＜経歴＞</h3>
+                <h4>■新卒～4年間　正社員　カスタマーサポート勤務/損害保険のコンサル</h4>
+                <h4>■1年間　正社員　通信キャリアの法人営業カスタマーサクセス</h4>
+                <h4>■1年間～現在　派遣社員　エンタメ業界の営業事務/登録作業や販促提案、業務改善企画</h4>
+                <br>
+                <p>社内業務改善を目的として、Excel VBA・HTML・JavaScript・Microsoft365を活用した業務効率化ツールの開発を行っています。</p>
+                <p>「誰でも使えるツール」をテーマに、操作性・保守性・展開性を意識した開発を心掛けています。</p>
+                <p>Excelマクロのリボン化や、HTML/JavaScriptによるブラウザツールなど、現場で実際に利用されるシステムの開発・改善を進めています。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+    Skill
+    ============================== -->
+    <section id="skill" class="fade">
+        <h2>スキル</h2>
+        <div class="skill">
+            <div class="skillTitle">Excel VBA</div>
+            <div class="bar">
+                <div class="value" data-width="95%"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skillTitle">HTML</div>
+            <div class="bar">
+                <div class="value" data-width="85%"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skillTitle">CSS</div>
+            <div class="bar">
+                <div class="value" data-width="75%"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skillTitle">JavaScript</div>
+            <div class="bar">
+                <div class="value" data-width="80%"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skillTitle">Microsoft Lists</div>
+            <div class="bar">
+                <div class="value" data-width="75%"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skillTitle">Power Automate</div>
+            <div class="bar">
+                <div class="value" data-width="70%"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+    Works
+    ============================== -->
+    <section id="works" class="fade">
+        <h2>実績</h2>
+        <div class="cards">
+            <div class="card" onclick="openModal('excel')">
+                <img src="images/excel_ribbon.jpg">
+                <div class="cardBody">
+                    <h3>Excelマクロのリボン化</h3>
+                    <span class="tag">Excel VBA</span>
+                    <span class="tag">Ribbon XML</span>
+                    <p>社内利用を目的としたExcelマクロのリボンメニュー化。</p>
+                </div>
+            </div>
+            <div class="card" onclick="openModal('preview')">
+                <img src="images/html_preview.jpg">
+                <div class="cardBody">
+                    <h3>HTMLタグプレビュー</h3>
+                    <span class="tag">HTML</span>
+                    <span class="tag">JavaScript</span>
+                    <p>HTMLタグをその場で確認できるブラウザツール。</p>
+                </div>
+            </div>
+            <div class="card" onclick="openModal('diff')">
+                <img src="images/diff_tool.jpg">
+                <div class="cardBody">
+                    <h3>テキスト比較ツール</h3>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Diff</span>
+                    <p>左右の文章を比較し、差分を色分け表示。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+    信念
+    ============================== -->
+    <section id="belief" class="fade">
+        <h2>信念</h2>
+        <div class="card">
+            <div class="cardBody">
+                <h3>人生としての信念</h3>
+                <p>・未知への探求を繰り返す</p>
+                <br>
+                <p>・感謝を創造</p>
+                <br>
+                <p>私の中で、幸せとは「1人ではなく仲間と何かを成し遂げるために協力して努力すること」と思っています。</p>
+                <br>
+                <br>
+                <h3>業務改善への考え方</h3>
+                <p>「一人の作業時間を減らす」のではなく、「部署全体の時間を生み出す」ことを目的にツール開発を行っています。</p>
+                <br>
+                <p>誰でも使えること。マニュアルがなくてもわかりやすく誰でも使ってもらえること。長く使われること。この3つを意識して開発しています。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+    Contact
+    ============================== -->
+    <section id="contact" class="fade">
+        <h2>お問い合わせ</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="cardBody">
+                    <h3>GitHub</h3>
+                    <p>準備中</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardBody">
+                    <h3>Mail</h3>
+                    <p>xxxxx@example.com</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardBody">
+                    <h3>Qiita</h3>
+                    <p>準備中</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Portfolio
+    </footer>
+
+    <!-- ==============================
+    モーダル
+    ============================== -->
+    <div class="modal" id="modal">
+        <div class="modalContent">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody">ここに内容を表示</div>
+        </div>
+    </div>
+
+    <script>
+        /*==========================================
+        スクロールアニメーション
+        ==========================================*/
+        const fadeElements = document.querySelectorAll(".fade");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+        fadeElements.forEach(el => observer.observe(el));
+
+        /*==========================================
+        スキルバー
+        ==========================================*/
+        const skillBars = document.querySelectorAll(".value");
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width;
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        /*==========================================
+        モーダル制御
+        ==========================================*/
+        const modal = document.getElementById("modal");
+        const modalBody = document.getElementById("modalBody");
+
+        function openModal(type) {
+            if (type === "excel") {
+                modalBody.innerHTML = `
+                <div class="workDetail">
+                    <h1>Excelマクロのリボン化・社内展開</h1>
+                    <p class="subTitle">Excel VBA / Ribbon XML / 業務改善</p>
+                    <hr>
+                    <h2>システム概要</h2>
+                    <p>Excelで作成した複数のVBAマクロを、用途ごとにリボンへ集約。担当者だけが利用するツールではなく、部署全体で利用できる仕組みへ改善しました。</p>
+                    <br>
+                    <img src="images/excel_ribbon.jpg" class="detailImage" onclick="imageZoom(this.src)">
+                    <br><br>
+                    <h2>開発背景</h2>
+                    <div class="infoBox">
+                        <ul>
+                            <li>マクロが複数ファイルへ散在していた</li>
+                            <li>利用者によって操作方法が異なっていた</li>
+                            <li>担当者しか使えない状態になっていた</li>
+                            <li>ボタン配置が統一されていなかった</li>
+                        </ul>
+                    </div>
+                    <br>
+                    <h2>改善内容</h2>
+                    <div class="timeline">
+                        <div class="step">
+                            <div class="circle">1</div>
+                            <div>
+                                <h3>リボンUI設計</h3>
+                                <p>機能ごとにグループを作成し、業務フロー順に並び替えました。</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="circle">2</div>
+                            <div>
+                                <h3>Ribbon XML作成</h3>
+                                <p>アイコンやカテゴリを整理し、誰でも迷わず利用できるレイアウトへ。</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="circle">3</div>
+                            <div>
+                                <h3>VBA連携</h3>
+                                <p>既存マクロを整理し、ボタンと紐付けを実施。</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="circle">4</div>
+                            <div>
+                                <h3>社内展開</h3>
+                                <p>部署メンバーへ配布し、運用開始。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <h2>工夫した点</h2>
+                    <div class="cards">
+                        <div class="card">
+                            <div class="cardBody">
+                                <h3>操作性</h3>
+                                <p>目的別にカテゴリを分け、クリック数を削減。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="cardBody">
+                                <h3>保守性</h3>
+                                <p>マクロをモジュール化し、追加・修正しやすい構造へ。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="cardBody">
+                                <h3>展開性</h3>
+                                <p>部署全体へ配布できる構成とし、誰でも利用可能にしました。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <h2>使用技術</h2>
+                    <span class="tag">Excel VBA</span>
+                    <span class="tag">Ribbon XML</span>
+                    <span class="tag">Office Ribbon</span>
+                    <span class="tag">UI設計</span>
+                    <span class="tag">業務改善</span>
+                    <br><br>
+                    <h2>成果</h2>
+                    <div class="infoBox">
+                        <ul>
+                            <li>複数マクロをリボンへ統合</li>
+                            <li>操作方法を統一</li>
+                            <li>社内共有を実施</li>
+                            <li>保守性向上</li>
+                            <li>属人化を軽減</li>
+                        </ul>
+                    </div>
+                    <br>
+                    <div style="text-align:center;">
+                        <button class="mainButton" onclick="closeModal()">閉じる</button>
+                    </div>
+                </div>`;
+                modal.style.display = "flex";
+            }
+
+            if (type === "preview") {
+                modalBody.innerHTML = `
+                <h1>HTMLタグプレビュー</h1>
+                <p class="subTitle">HTML / JavaScript / DOM操作</p>
+                <hr><br>
+                <h2>概要</h2>
+                <p>HTMLタグを入力すると、リアルタイムでブラウザ表示を確認できる社内向けツールです。</p>
+                <br>
+                <div class="toolArea">
+                    <div class="leftArea">
+                        <h3>HTML入力</h3>
+                        <textarea id="htmlInput" placeholder="HTMLを入力してください..." oninput="previewHTML()"></textarea>
+                        <div class="toolButtons">
+                            <button onclick="copyHTML()">コピー</button>
+                            <button onclick="clearHTML()">クリア</button>
+                        </div>
+                        <p>文字数：<span id="charCount">0</span></p>
+                    </div>
+                    <div class="rightArea">
+                        <h3>プレビュー</h3>
+                        <div id="previewArea">ここに表示されます</div>
+                    </div>
+                </div>
+                <br>
+                <h2>使用技術</h2>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">DOM</span>
+                <span class="tag">innerHTML</span>
+                <br><br>
+                <h2>工夫した点</h2>
+                <ul>
+                    <li>リアルタイム更新</li>
+                    <li>コピー機能</li>
+                    <li>文字数表示</li>
+                    <li>ブラウザだけで利用可能</li>
+                    <li>インストール不要</li>
+                </ul>
+                <br>
+                <div style="text-align:center;">
+                    <button class="mainButton" onclick="closeModal()">閉じる</button>
+                </div>`;
+                modal.style.display = "flex";
+
+                document.getElementById("htmlInput").value = `<h2>こんにちは！</h2>\n<p style="color:blue;">\nHTMLタグプレビューです。\n</p>\n<ul>\n<li>見出し</li>\n<li>リスト</li>\n<li>文字色</li>\n</ul>`;
+                previewHTML();
+            }
+
+            if (type === "diff") {
+                modalBody.innerHTML = `
+                <h1>テキスト比較・差分チェックツール</h1>
+                <p class="subTitle">JavaScript / Diffアルゴリズム / 業務改善ツール</p>
+                <hr>
+                <h2>概要</h2>
+                <p>文章やコードの変更箇所を比較し、追加・削除された部分を色分け表示するブラウザツールです。</p>
+                <br>
+                <div class="diffArea">
+                    <div class="diffBox">
+                        <h3>変更前</h3>
+                        <textarea id="beforeText">Hello World\nこれは変更前の文章です。\nABC</textarea>
+                    </div>
+                    <div class="diffBox">
+                        <h3>変更後</h3>
+                        <textarea id="afterText">Hello JavaScript\nこれは変更後の文章です。\nABC\nDEF</textarea>
+                    </div>
+                </div>
+                <br>
+                <div style="text-align:center">
+                    <button class="mainButton" onclick="compareText()">比較する</button>
+                    <button class="subButton" onclick="clearDiff()">クリア</button>
+                </div>
+                <br>
+                <h2>比較結果</h2>
+                <div id="diffResult">比較結果がここに表示されます。</div>
+                <br>
+                <h2>使用技術</h2>
+                <span class="tag">JavaScript</span>
+                <span class="tag">文字列比較</span>
+                <span class="tag">DOM操作</span>
+                <span class="tag">業務改善</span>
+                <br><br>
+                <h2>工夫した点</h2>
+                <ul>
+                    <li>変更箇所を視覚的に確認可能</li>
+                    <li>ブラウザだけで利用可能</li>
+                    <li>インストール不要</li>
+                    <li>文章だけでなくコード比較にも利用可能</li>
+                </ul>
+                <br>
+                <div style="text-align:center">
+                    <button class="mainButton" onclick="closeModal()">閉じる</button>
+                </div>`;
+                modal.style.display = "flex";
+            }
+        }
+
+        /*==========================================
+        画像クリックで拡大
+        ==========================================*/
+        function imageZoom(src) {
+            const win = window.open("");
+            win.document.write(`
+            <html>
+            <head>
+                <title>Image</title>
+                <style>
+                    body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh;}
+                    img{max-width:95%;max-height:95%;box-shadow:0 0 30px black;border-radius:10px;}
+                </style>
+            </head>
+            <body>
+                <img src="${src}">
+            </body>
+            </html>`);
+        }
+
+        /*=================================
+        HTML Preview 機能
+        =================================*/
+        function previewHTML() {
+            const text = document.getElementById("htmlInput").value;
+            document.getElementById("previewArea").innerHTML = text;
+            document.getElementById("charCount").innerText = text.length;
+        }
+
+        function copyHTML() {
+            const textarea = document.getElementById("htmlInput");
+            textarea.select();
+            document.execCommand("copy");
+            alert("コピーしました");
+        }
+
+        function clearHTML() {
+            document.getElementById("htmlInput").value = "";
+            previewHTML();
+        }
+
+        /*================================
+        Diff比較 機能
+        ================================*/
+        function compareText() {
+            const before = document.getElementById("beforeText").value;
+            const after = document.getElementById("afterText").value;
+            const beforeLines = before.split("\n");
+            const afterLines = after.split("\n");
+            let result = "";
+
+            afterLines.forEach(line => {
+                if (beforeLines.includes(line)) {
+                    result += "<div> " + line + "</div>";
+                } else {
+                    result += `<div class="diffAdd">＋ ${line}</div>`;
+                }
+            });
+
+            beforeLines.forEach(line => {
+                if (!afterLines.includes(line)) {
+                    result += `<div class="diffDelete">－ ${line}</div>`;
+                }
+            });
+
+            document.getElementById("diffResult").innerHTML = result;
+        }
+
+        function clearDiff() {
+            document.getElementById("beforeText").value = "";
+            document.getElementById("afterText").value = "";
+            document.getElementById("diffResult").innerHTML = "比較結果がここに表示されます。";
+        }
+
+        /*==========================================
+        閉じる
+        ==========================================*/
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        /*==========================================
+        モーダル外クリック
+        ==========================================*/
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        /*==========================================
+        ESCキーで閉じる
+        ==========================================*/
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        /*==========================================
+        ヘッダー色変更
+        ==========================================*/
+        window.addEventListener("scroll", () => {
+            const header = document.querySelector("header");
+            if (window.scrollY > 80) {
+                header.style.background = "#16304d";
+                header.style.transition = ".3s";
+            } else {
+                header.style.background = "#1d3557";
+            }
+        });
+
+        /*==========================================
+        カード ホバー演出
+        ==========================================*/
+        const cards = document.querySelectorAll(".card");
+        cards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(78,168,255,.18), white 60%)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.background = "white";
+            });
+        });
+    </script>
+</body>
+
+</html>
